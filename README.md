@@ -1,7 +1,8 @@
 # TundraSoft GitHub Actions Runner
 
 An ephemeral, self-hosted GitHub Actions runner image: GitHub's official
-runner (Ubuntu) plus git, unzip, jq and Google Chrome. Each container
+runner (Ubuntu) plus git, unzip, jq, the GitHub CLI (`gh`) and Google
+Chrome. Each container
 registers one runner, runs one job, removes itself and exits; your
 orchestrator starts a fresh one, so nothing carries over between jobs.
 

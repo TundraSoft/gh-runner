@@ -11,7 +11,7 @@ echo "runner $version"
 [ "$(run 'id -un')" = "runner" ] || { echo "not running as runner"; exit 1; }
 run 'google-chrome --version'
 run 'google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom "data:text/html,<p>ok</p>"' | grep -q '<p>ok</p>'
-run 'git --version && unzip -v | head -1 && jq --version && curl --version | head -1'
+run 'git --version && unzip -v | head -1 && jq --version && curl --version | head -1 && gh --version | head -1 && openssl version'
 run 'sudo -n true' || { echo "runner has no passwordless sudo"; exit 1; }
 
 # Without a target the entrypoint must refuse, not hang.
