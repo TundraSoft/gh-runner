@@ -1,0 +1,41 @@
+# Ephemeral runners on Docker Swarm.
+#   printf '%s' '<fine-grained PAT>' | docker secret create gh_runner_pat -
+#   docker stack deploy --resolve-image always -c swarm.stack.yml ci
+version: '3.8'
+
+services:
+  runner:
+    image: tundrasoft/gh-runner:latest
+    environment:
+      GH_REPO: owner/repo # or GH_ORG: my-org
+      RUNNER_LABELS: docker
+      RUNNER_NAME_PREFIX: runner
+    secrets:
+      - gh_runner_pat
+    volumes:
+      # Chrome needs more shared memory than Docker's default 64 MB.
+      - type: tmpfs
+        target: /dev/shm
+        tmpfs:
+          size: 1073741824
+    stop_grace_period: 30s
+    deploy:
+      replicas: 4
+      placement:
+        constraints:
+          - node.platform.arch == x86_64
+      restart_policy:
+        # The runner exits after every job by design; always start a new one.
+        condition: any
+        delay: 5s
+      resources:
+        limits:
+          cpus: '2'
+          memory: 6G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+secrets:
+  gh_runner_pat:
+    external: true
